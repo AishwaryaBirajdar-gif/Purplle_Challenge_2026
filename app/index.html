@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Store Intelligence: Live Metrics</h1>
+    <div id="metrics">Loading...</div>
+    <script>
+        setInterval(async () => {
+            const res = await fetch('/stores/STORE_BLR_002/metrics');
+            const data = await res.json();
+            document.getElementById('metrics').innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }, 2000);
+    </script>
+</body>
+</html>
